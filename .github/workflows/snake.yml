@@ -16,11 +16,11 @@ jobs:
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          # Etheria Twilight. Light: pale gold grid deepening to cape red, deep-gold snake.
-          # Dark: night grid rising through twilight to red, bright gold snake (pale cells glare on dark mode).
+          # Moony Midnight. Light: parchment grid deepening to scarlet, scarlet snake.
+          # Dark: night grid warming through rust to gold, gold snake (pale cells glare on dark mode).
           outputs: |
-            dist/snake.svg?palette=github-light&color_snake=#b88026&color_dots=#f4efe2,#f8e6ac,#f0be4c,#cf2026,#9d292a
-            dist/snake-dark.svg?palette=github-dark&color_snake=#f0be4c&color_dots=#1c1230,#442850,#70417f,#9d292a,#cf2026
+            dist/snake.svg?palette=github-light&color_snake=#8e1b1b&color_dots=#f1e6c8,#e8c98a,#d9a441,#b4532a,#8e1b1b
+            dist/snake-dark.svg?palette=github-dark&color_snake=#d9a441&color_dots=#141824,#2b2f45,#7a4a1f,#b4532a,#d9a441
 
       - uses: crazy-max/ghaction-github-pages@v5
         with:

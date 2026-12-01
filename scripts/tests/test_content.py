@@ -101,14 +101,21 @@ def test_linked_images_have_no_inner_whitespace():
             assert inner.startswith("<img") and inner.endswith(">"), inner
 
 
-def test_details_summary_is_text_only_and_reveals_the_star():
+def test_details_summary_is_the_oath_and_reveals_the_paw_print():
     readme = _readme()
     summary = re.search(r"<summary>(.*?)</summary>", readme, flags=re.S).group(1)
     assert "<img" not in summary and "<picture" not in summary
-    assert "Did you spot where I was hiding?" in summary
-    hero = (REPO / "assets" / "hero.svg").read_text(encoding="utf-8")
-    assert 'id="lookee"' in hero
-    assert "spire" in readme.split("</summary>")[1].lower()
+    assert "I solemnly swear that I am up to no good" in summary
+    phases = (REPO / "assets" / "phases.svg").read_text(encoding="utf-8")
+    assert 'id="pawprint"' in phases
+    reveal = readme.split("</summary>")[1].split("</details>")[0]
+    assert "paw print" in reveal and "Mischief managed" in reveal
+
+
+def test_no_she_ra_leftovers():
+    for name, body in _public_text():
+        for word in ("She-Ra", "Grayskull", "Etheria", "Rebellion"):
+            assert word not in body, (name, word)
 
 
 def test_no_github_phone_in_alt_and_every_image_has_alt():
