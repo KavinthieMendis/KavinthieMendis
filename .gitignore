@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+
+# show stills and cut-outs: used to build assets/hero.svg, never published
+assets/src/
+*.pdf
+*.docx
+MASTER_PROMPT*.md
+docs/
