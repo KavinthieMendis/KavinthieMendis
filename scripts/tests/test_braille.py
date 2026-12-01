@@ -71,3 +71,10 @@ def test_dot_classes_split_cape_red_hair_gold_and_dress_cream(tmp_path):
     img.save(path)
     c = dot_classes(path, 15, 5)
     assert c[10, 3] == RED and c[10, 15] == GOLD and c[10, 26] == INK
+
+
+def test_dot_grid_accepts_a_pil_image():
+    img = Image.new("RGBA", (40, 40), (0, 0, 0, 255))
+    img.paste((255, 255, 255, 255), (0, 0, 20, 40))
+    grid = dot_grid(img, 10, 5, invert=False)
+    assert grid[:, :8].all() and not grid[:, 12:].any()

@@ -1,4 +1,4 @@
-"""Etheria Twilight colour tokens: every card carries its own night background."""
+"""Moony Midnight colour tokens: night cards and parchment cards, each carrying its own background."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -6,29 +6,33 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Theme:
-    bg: str         # Etheria night: card background
-    surface: str    # rows, terraces, ticket bodies
-    ink: str        # dress cream: She-Ra dots, logos, titles
-    gold: str       # costume gold: rays, plaques, VICTORY, borders
-    gold_deep: str  # shading
-    red: str        # cape red: accents, IN PROGRESS, ticket stubs
-    red_deep: str   # cape shadow
-    crystal: str    # sword gem, crystal highlights
-    twilight: str   # spires, trees, secondary fills
-    text: str       # body text
-    muted: str      # secondary text, dotted lines, SECRET MISSION
+    night: str        # night cards: hero, mixtape, moon phases
+    night_2: str      # surfaces on night cards
+    parchment: str    # map cards: map, O.W.L.s, mischief log, tickets
+    parchment_2: str  # rows and folds on parchment
+    ink: str          # map ink
+    moon: str         # moon dots, logos and titles on night
+    scarlet: str      # stamps, stubs, UP TO NO GOOD
+    gold: str         # MISCHIEF MANAGED, plaques, lit windows
+    mustard: str      # 70s accent
+    rust: str         # 70s accent
+    text: str         # body text on night
+    muted: str        # secondary text on night
+    muted_ink: str    # secondary text on parchment, UNDER THE CLOAK
 
 
-ETHERIA = Theme(
-    bg="#1c1230",
-    surface="#2a1d45",
-    ink="#fcf9ea",
-    gold="#f0be4c",
-    gold_deep="#b88026",
-    red="#cf2026",
-    red_deep="#9d292a",
-    crystal="#cfe8f3",
-    twilight="#70417f",
-    text="#ece6f5",
-    muted="#a99bc0",
+MOONY = Theme(
+    night="#141824",
+    night_2="#222842",
+    parchment="#f1e6c8",
+    parchment_2="#e4d3a8",
+    ink="#3a2717",
+    moon="#f2ecd9",
+    scarlet="#8e1b1b",
+    gold="#d9a441",
+    mustard="#c98a1b",
+    rust="#b4532a",
+    text="#ece6d6",
+    muted="#8b93a7",
+    muted_ink="#8a7556",
 )

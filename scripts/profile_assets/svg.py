@@ -4,6 +4,7 @@ from __future__ import annotations
 from xml.sax.saxutils import escape
 
 FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+SERIF = "Georgia, 'Times New Roman', serif"
 CHAR_W = 0.6  # monospace advance width as a fraction of font size
 
 
@@ -42,11 +43,11 @@ def text(x: float, y: float, value: str, *, size: float, fill: str, weight: str 
     return f"<text {' '.join(attrs)}>{esc(value)}</text>"
 
 
-def document(width: int, height: int, body: str, *, title: str, style: str = "") -> str:
+def document(width: int, height: int, body: str, *, title: str, style: str = "", font: str = FONT) -> str:
     style_block = f"<style>{style}</style>" if style else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-label="{esc(title)}" '
-        f'font-family="{esc(FONT)}">'
+        f'font-family="{esc(font)}">'
         f"<title>{esc(title)}</title>{style_block}{body}</svg>\n"
     )

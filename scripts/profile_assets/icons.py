@@ -31,8 +31,8 @@ def load_icon_paths(icon_dir: Path) -> Dict[str, Icon]:
 
 def draw_logo(icon: Optional[Icon], mono: str, cx: float, cy: float, size: float, theme: Theme,
               cls: str = "", style: str = "", fill: str = "") -> str:
-    """Logo (or monogram) centred on (cx, cy), size px square, in fill (default: ink)."""
-    colour = fill or theme.ink
+    """Logo (or monogram) centred on (cx, cy), size px square, in fill (default: moon)."""
+    colour = fill or theme.moon
     extra = (f' class="{cls}"' if cls else "") + (f' style="{style}"' if style else "")
     if icon:
         scale = size / icon.box

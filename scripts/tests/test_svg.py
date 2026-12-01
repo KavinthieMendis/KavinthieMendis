@@ -24,3 +24,9 @@ def test_document_is_well_formed_svg():
     assert root.tag == "{http://www.w3.org/2000/svg}svg"
     assert root.get("viewBox") == "0 0 100 50"
     assert "R&D" in "".join(root.itertext())
+
+
+def test_document_can_use_the_serif_map_hand():
+    from profile_assets.svg import SERIF
+    svg = document(10, 10, "", title="t", font=SERIF)
+    assert "Georgia" in svg

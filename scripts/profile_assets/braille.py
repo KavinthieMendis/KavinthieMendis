@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import List, Optional, Tuple, Union
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -47,9 +47,9 @@ def _dither(values: np.ndarray) -> np.ndarray:
     return out
 
 
-def _load_fitted(image_path: Path, cols: int, rows: int) -> Optional[Image.Image]:
+def _load_fitted(image_path: Union[Path, Image.Image], cols: int, rows: int) -> Optional[Image.Image]:
     """Crop to the opaque bounding box and fit into the dot grid size (None if fully transparent)."""
-    img = Image.open(image_path).convert("RGBA")
+    img = image_path.convert("RGBA") if isinstance(image_path, Image.Image) else Image.open(image_path).convert("RGBA")
     bbox = img.getchannel("A").getbbox()
     if bbox is None:
         return None
@@ -70,7 +70,7 @@ def topmost(image_path: Path, cols: int, rows: int) -> Tuple[int, int]:
     return (int(row[len(row) // 2]), y)
 
 
-def dot_grid(image_path: Path, cols: int, rows: int, *, invert: bool, gamma: float = 1.0,
+def dot_grid(image_path: Union[Path, Image.Image], cols: int, rows: int, *, invert: bool, gamma: float = 1.0,
              outline: bool = False) -> np.ndarray:
     """Return a bool array of shape (rows*4, cols*2); True = draw a dot.
 
