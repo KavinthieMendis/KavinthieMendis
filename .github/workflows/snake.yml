@@ -1,0 +1,30 @@
+name: Contribution snake
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          # Etheria Twilight. Light: pale gold grid deepening to cape red, deep-gold snake.
+          # Dark: night grid rising through twilight to red, bright gold snake (pale cells glare on dark mode).
+          outputs: |
+            dist/snake.svg?palette=github-light&color_snake=#b88026&color_dots=#f4efe2,#f8e6ac,#f0be4c,#cf2026,#9d292a
+            dist/snake-dark.svg?palette=github-dark&color_snake=#f0be4c&color_dots=#1c1230,#442850,#70417f,#9d292a,#cf2026
+
+      - uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
