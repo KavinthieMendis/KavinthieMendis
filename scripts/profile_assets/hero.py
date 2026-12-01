@@ -15,6 +15,7 @@ ROWS = 26           # braille rows of the figure (profile.yml must match)
 X0 = 196            # left edge of the figure grid
 FOOT = 10           # gap under the boots
 BLADE = 46          # sword blade length above the fist
+TITLE_BOX = (470.0, 32.0, 850.0, 196.0)   # keep sparkles off the text
 RAY_ANGLES = (0, 45, 90, 135, 180, 225, 270, 315)
 RAY_LONG, RAY_SHORT = 300.0, 180.0
 
@@ -118,7 +119,7 @@ def render_hero(card: Dict, grid: np.ndarray, classes: np.ndarray, tip: Tuple[in
         f'stroke="{theme.gold}" stroke-opacity=".55"/>',
         f'<clipPath id="card"><rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="14"/></clipPath>',
         '<g clip-path="url(#card)">',
-        sparkles(16, 12, WIDTH - 16, 300, 46, 7, theme.ink),
+        sparkles(16, 12, WIDTH - 16, 300, 46, 7, theme.ink, avoid=TITLE_BOX),
         sparkles(380, 180, WIDTH - 20, 360, 10, 23, theme.crystal),
     ]
 

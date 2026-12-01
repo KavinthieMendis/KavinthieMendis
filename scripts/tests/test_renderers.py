@@ -143,3 +143,11 @@ def test_secret_of_the_sword_card_has_two_identities():
     assert "BY DAY" in content and "BY THE SWORD" in content
     assert "Final-year CS" in content and "IFS R&D" in content
     assert "The Secret of the Sword" in _title(svg)
+
+
+def test_hero_sparkles_stay_off_the_title_block():
+    from profile_assets.hero import TITLE_BOX
+    svg = _hero()
+    for x, y in re.findall(r'<circle[^>]*cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+" fill="#fcf9ea"', svg):
+        x, y = float(x), float(y)
+        assert not (TITLE_BOX[0] <= x <= TITLE_BOX[2] and TITLE_BOX[1] <= y <= TITLE_BOX[3])

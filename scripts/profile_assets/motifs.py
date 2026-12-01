@@ -37,14 +37,16 @@ def sparkle_path(cx: float, cy: float, r: float) -> str:
 
 
 def sparkles(x0: float, y0: float, x1: float, y1: float, count: int, seed: int, colour: str,
-             cls: str = "tw") -> str:
-    """Scattered sparkles and dot stars; every third one twinkles (class cls)."""
+             cls: str = "tw", avoid: Tuple[float, float, float, float] = (0, 0, 0, 0)) -> str:
+    """Scattered sparkles and dot stars; every third one twinkles (class cls). None land inside avoid (x0, y0, x1, y1)."""
     rnd = lcg(seed)
     out: List[str] = []
     for i in range(count):
         x, y = x0 + next(rnd) * (x1 - x0), y0 + next(rnd) * (y1 - y0)
         size = 0.6 + next(rnd) * 1.2
         op = num(0.35 + next(rnd) * 0.55)
+        if avoid[0] <= x <= avoid[2] and avoid[1] <= y <= avoid[3]:
+            continue
         attr = f' class="{cls}" style="animation-delay:{num(i * 0.37 % 3)}s"' if i % 3 == 0 else ""
         if i % 4 == 0:
             out.append(f'<path{attr} d="{sparkle_path(x, y, size * 3.2)}" fill="{colour}" fill-opacity="{op}"/>')
