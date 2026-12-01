@@ -1,38 +1,27 @@
 # Content for the generated README assets. Edit, then run: python scripts/build.py
 # icon = file stem in assets/icons/; mono = monogram when there is no logo.
+# Theme: All the Young Dudes (Marauders era). No source images: the moon is generated in code.
 
 hero:
-  # she-ra-cutout.png = the 1985 transformation still, cropped to (420, 240, 800, 856), cut out with
-  # macOS Vision, scenery removed by hand polygons, autocontrast(cutoff=1). Gitignored: only the dots ship.
-  portrait: assets/src/she-ra-cutout.png
-  cols: 27          # braille cells across
-  rows: 26          # braille cells down (hero.ROWS)
-  gamma: 1.8        # >1 thins the dots, <1 fills them in
-  outline: true
-  kicker: "Etheria · Great Rebellion"
+  kicker: "Messrs Moony, Wormtail, Padfoot & Prongs present"
   title: Kavinthie Mendis
   role: "Final-year CS undergrad · IIT / Westminster"
   caption:
-    - "For the honor of Grayskull!"
+    - "Up to no good since 2023."
     - "I am Kavinthie."
+  moon: {cols: 38, rows: 19, gamma: 1.7}
 
-sword:
-  day:
-    name: The student
-    lines:
-      - "Final-year Computer Science undergrad"
-      - "Informatics Institute of Technology"
-      - "University of Westminster (UK)"
-  sword:
-    name: The engineer
-    lines:
-      - "Trainee software engineer, IFS R&D"
-      - "Energy and Resources team, 2025 to 2026"
-      - "PL/SQL · Oracle Forms · Go · React"
+map:
+  title: The path of Kavinthie Mendis
+  banner: Kavinthie Mendis
+  stops:
+    - {room: "IIT · Westminster", note: "2023: the first step"}
+    - {room: "IFS R&D", note: "2025 to 2026: placement"}
+    - {room: "Final year", note: "now: Level 6"}
 
-# Base terrace first.
-castle:
-  - name: Languages
+mixtape:
+  - name: Side A
+    holds: Languages
     tools:
       - {name: Java, icon: openjdk}
       - {name: Python, icon: python}
@@ -41,7 +30,8 @@ castle:
       - {name: PL/SQL, icon: database}
       - {name: HTML5, icon: html5}
       - {name: CSS, icon: css}
-  - name: Frameworks & data
+  - name: Side B
+    holds: Frameworks & data
     tools:
       - {name: React, icon: react}
       - {name: Spring Boot, icon: springboot}
@@ -50,39 +40,32 @@ castle:
       - {name: Tkinter, mono: Tk}
       - {name: MySQL, icon: mysql}
       - {name: MongoDB, icon: mongodb}
-  - name: Tools & cloud
+  - name: Bonus
+    holds: Tools & cloud
     tools:
       - {name: Oracle EBS, icon: oracle}
       - {name: Figma, icon: figma}
       - {name: Azure, icon: microsoftazure}
       - {name: GitHub, icon: github}
 
-forms:
-  - form: shield
-    title: Stability
-    detail: ["Kept builds green", "and runtimes stable", "through big refactors"]
-  - form: rope
-    title: Integration
-    detail: ["Full-stack features", "across PL/SQL, Forms,", "Go and React"]
-  - form: helmet
-    title: Enterprise apps
-    detail: ["Oil and Gas modules", "in Oracle E-Business", "Suite at IFS R&D"]
-  - form: boomerang
-    title: Iteration
-    detail: ["Agile sprints, code", "reviews, cross-", "functional teamwork"]
-  - form: parachute
-    title: Legacy rescue
-    detail: ["Large-scale legacy", "dependency removal", "and refactoring"]
+owls:
+  candidate: Kavinthie Mendis
+  subjects:
+    - {subject: Defence Against the Dark Arts, strength: Stability, evidence: "Kept builds green through big refactors"}
+    - {subject: Potions, strength: Integration, evidence: "Mixed PL/SQL, Oracle Forms, Go, React"}
+    - {subject: Transfiguration, strength: Refactoring, evidence: "Large-scale legacy dependency removal"}
+    - {subject: Charms, strength: Communication, evidence: "Compering and moderating events at IIT"}
+    - {subject: Muggle Studies, strength: Teamwork, evidence: "Code reviews in a cross-functional team"}
 
-quests:
-  title: Quests of the Great Rebellion
-  subtitle: "Kavinthie Mendis · 4 quests"
+mischief:
+  title: The Mischief Log
+  subtitle: "Kavinthie Mendis · 4 entries"
   log:   # latest first; README links the ones with a public repo
-    - {number: 4, title: Applied AI study hub, stack: "HTML · JavaScript · Python", status: in progress}
-    - {number: 3, title: Dressify, stack: "Java · Spring Boot · React", status: secret mission}
-    - {number: 2, title: The Green Pledge, stack: "HTML · CSS · JavaScript", status: secret mission}
-    - {number: 1, title: Finance Tracker, stack: "Python · Tkinter", status: secret mission}
+    - {number: 4, title: Applied AI study hub, stack: "HTML · JavaScript · Python", status: up to no good}
+    - {number: 3, title: Dressify, stack: "Java · Spring Boot · React", status: under the cloak}
+    - {number: 2, title: The Green Pledge, stack: "HTML · CSS · JavaScript", status: under the cloak}
+    - {number: 1, title: Finance Tracker, stack: "Python · Tkinter", status: under the cloak}
 
 tickets:
   - {id: linkedin, title: LinkedIn, detail: /kavinthie-mendis}
-  - {id: email, title: Email, detail: send word to Bright Moon}
+  - {id: email, title: Email, detail: send an owl}
